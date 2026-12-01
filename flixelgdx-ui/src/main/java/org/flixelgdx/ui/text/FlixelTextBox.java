@@ -1044,6 +1044,11 @@ public class FlixelTextBox extends FlixelUiWidget implements FlixelKeyboardListe
     return passwordChar;
   }
 
+  /**
+   * Returns whether this text box accepts more than one line of text.
+   *
+   * @return {@code true} if pressing {@code Enter} inserts a new line, or {@code false} for a single-line box.
+   */
   public boolean isMultiLine() {
     return model.isMultiLine();
   }

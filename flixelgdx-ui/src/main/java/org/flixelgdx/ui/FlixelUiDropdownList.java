@@ -233,7 +233,7 @@ final class FlixelUiDropdownList extends FlixelUiWidget {
       pool[i] = part;
     }
     // Cache the line height now that pool parts have their format applied and the font is
-    // available (rebuildPool is called at game runtime when open() fires, so fonts are loaded).
+    // available (rebuildPool() is called at game runtime when open() fires, so fonts are loaded).
     refreshLineHeight();
   }
 

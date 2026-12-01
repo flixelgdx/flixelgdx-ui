@@ -124,10 +124,6 @@ public final class FlixelTextModel {
   /** Creates an empty model with no limits and the default (accept-all) filter. */
   public FlixelTextModel() {}
 
-  // -------------------------------------------------------------------------
-  // Text mutation
-  // -------------------------------------------------------------------------
-
   /**
    * Inserts one character at the caret, replacing any selection first.
    *
@@ -322,10 +318,6 @@ public final class FlixelTextModel {
     anchor = caret;
     version++;
   }
-
-  // -------------------------------------------------------------------------
-  // Caret and selection
-  // -------------------------------------------------------------------------
 
   /**
    * Moves the caret by {@code delta} code units, stepping over surrogate pairs, and optionally
@@ -537,10 +529,6 @@ public final class FlixelTextModel {
     }
   }
 
-  // -------------------------------------------------------------------------
-  // Configuration
-  // -------------------------------------------------------------------------
-
   /**
    * Sets the maximum number of code units the buffer may hold.
    *
@@ -579,10 +567,6 @@ public final class FlixelTextModel {
   public void setMultiLine(boolean multiLine) {
     this.multiLine = multiLine;
   }
-
-  // -------------------------------------------------------------------------
-  // Queries
-  // -------------------------------------------------------------------------
 
   /**
    * Returns the live text buffer as a {@link CharSequence}.
@@ -680,10 +664,6 @@ public final class FlixelTextModel {
   public boolean isMultiLine() {
     return multiLine;
   }
-
-  // -------------------------------------------------------------------------
-  // Internal helpers
-  // -------------------------------------------------------------------------
 
   /**
    * Returns whether {@code c} passes all checks for user input: not a bare control character
