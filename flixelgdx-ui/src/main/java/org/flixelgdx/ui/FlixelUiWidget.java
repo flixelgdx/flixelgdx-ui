@@ -1320,6 +1320,11 @@ public abstract class FlixelUiWidget implements IFlixelBasic, FlixelPositional, 
     this.color.set(color);
   }
 
+  /**
+   * Returns the opacity of this widget, read from the alpha channel of its tint color.
+   *
+   * @return The alpha, from {@code 0} (fully transparent) to {@code 1} (fully opaque).
+   */
   public float getAlpha() {
     return color.getAlpha();
   }

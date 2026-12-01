@@ -20,4 +20,5 @@ repositories {
 dependencies {
   implementation("com.diffplug.spotless:spotless-plugin-gradle:8.6.0")
   implementation("com.vanniktech:gradle-maven-publish-plugin:0.33.0")
+  implementation("io.github.stringdotjar.jlint:jlint-gradle:1.0.0")
 }

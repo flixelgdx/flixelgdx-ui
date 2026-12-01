@@ -107,7 +107,7 @@ Run the same checks CI runs on every push:
 
 ```bash
 ./gradlew spotlessCheck    # formatting
-./gradlew checkstyleMain   # code quality and Javadoc completeness
+./gradlew jlintCheck      # code quality and Javadoc completeness (rules in jlint.yml)
 ./gradlew javadocAll       # Javadoc with doclint on the published module
 ./gradlew test             # unit tests
 ```
@@ -184,11 +184,13 @@ to avoid that.
 
 - **Fix**: run `./gradlew spotlessApply` and commit the reformatted files.
 
-### Checkstyle failures
+### jlint failures
 
-- **Fix**: read the reported rule name and location in the console output, or the HTML report under
-  `flixelgdx-ui/build/reports/checkstyle/`. Most failures are missing Javadoc, a banned standard Java
-  collection, or a fully-qualified `@link`; see [AGENTS.md](AGENTS.md) for the full rule set.
+- **Fix**: read the reported rule name and location in the console output. Most failures are missing Javadoc, a
+  banned standard Java collection, or a fully-qualified `@link`; see [AGENTS.md](AGENTS.md) for the conventions
+  behind them and `jlint.yml` for the full rule set. `./gradlew jlintFix` applies the safe automatic fixes.
+  Findings that already existed when the rules were adopted are recorded in `jlint-baseline.yml`; after fixing one,
+  run `./gradlew jlintBaseline` to shrink that file.
 
 For anything not covered here, the framework's
 [COMPILING.md](https://github.com/flixelgdx/flixelgdx/blob/master/COMPILING.md#troubleshooting) troubleshooting

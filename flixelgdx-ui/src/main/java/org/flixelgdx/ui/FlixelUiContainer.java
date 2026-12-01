@@ -552,6 +552,11 @@ public class FlixelUiContainer extends FlixelUiWidget {
     return Math.max(0f, height - padTop - padBottom);
   }
 
+  /**
+   * Returns how many child widgets this container currently holds.
+   *
+   * @return The number of children, or {@code 0} when the container is empty.
+   */
   public int getChildCount() {
     return children.getSize();
   }

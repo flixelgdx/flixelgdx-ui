@@ -171,7 +171,7 @@ public class FlixelUiDropdown extends FlixelUiWidget {
   @Override
   protected void onDetached() {
     fieldPart.detach();
-    // Close without dispatching close from here -- closeIfOpen checks listOpen and dispatches.
+    // Close without dispatching close from here, since closeIfOpen() checks listOpen and dispatches.
     closeIfOpen();
   }
 
