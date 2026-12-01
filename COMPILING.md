@@ -187,11 +187,9 @@ to avoid that.
 ### jlint failures
 
 - **Fix**: read the reported rule name and location in the console output. Most failures are missing Javadoc, a
-  banned standard Java collection, or a fully-qualified `@link`; see [AGENTS.md](AGENTS.md) for the conventions
-  behind them and `jlint.yml` for the full rule set. `./gradlew jlintFix` applies the safe automatic fixes.
-  Findings that already existed when the rules were adopted are recorded in `jlint-baseline.yml`; after fixing one,
-  run `./gradlew jlintBaseline` to shrink that file.
+  banned standard Java collection, or a fully-qualified `@link`; see [jlint.yml](jlint.yml) for the full rules. 
+  `./gradlew jlintFix` applies the safe automatic fixes. Findings that already existed when the rules were adopted 
+  are recorded in `jlint-baseline.yml`; after fixing one, run `./gradlew jlintBaseline` to shrink that file.
 
-For anything not covered here, the framework's
-[COMPILING.md](https://github.com/flixelgdx/flixelgdx/blob/master/COMPILING.md#troubleshooting) troubleshooting
-section applies to this repository as well.
+For anything not covered here, the framework's [COMPILING.md](https://github.com/flixelgdx/flixelgdx/blob/master/COMPILING.md#troubleshooting) troubleshooting section applies to this 
+repository as well.
