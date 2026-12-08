@@ -205,7 +205,7 @@ class FlixelUiDisplayTest {
     Flixel.config = new FlixelConfig.Builder("UI test").size(320, 240).build();
     try {
       FlixelCamera hud = FlixelUiDisplay.createHudCamera();
-      assertSame(hud, Flixel.cameras.peek());
+      assertSame(hud, Flixel.cameras.last());
       assertEquals(320, hud.width);
       assertEquals(240, hud.height);
       assertTrue(hud.useBgAlphaBlending);
