@@ -29,7 +29,9 @@ import org.flixelgdx.debug.FlixelDebugNode;
 import org.flixelgdx.debug.FlixelDebugNodes;
 import org.flixelgdx.input.FlixelBaseInputDevice;
 import org.flixelgdx.input.FlixelInputDevice;
+import org.flixelgdx.input.keyboard.FlixelDefaultKeyInputManager;
 import org.flixelgdx.input.keyboard.FlixelKeyInputManager;
+import org.flixelgdx.input.mouse.FlixelDefaultMouseInputManager;
 import org.flixelgdx.input.mouse.FlixelMouseButton;
 import org.flixelgdx.input.mouse.FlixelMouseInputManager;
 import org.flixelgdx.ui.skin.FlixelTextBoxStyle;
@@ -180,7 +182,7 @@ class FlixelUiDebugNodeTest {
     FlixelKeyInputManager previousKeys = Flixel.keys;
     Flixel.input = new FlixelBaseInputDevice() {
     };
-    Flixel.keys = new FlixelKeyInputManager();
+    Flixel.keys = new FlixelDefaultKeyInputManager();
     try {
       FlixelTextBox field = new FlixelTextBox(200);
       field.setStyle(new FlixelTextBoxStyle());
@@ -202,7 +204,7 @@ class FlixelUiDebugNodeTest {
     FlixelMouseInputManager previousMouse = Flixel.mouse;
     Flixel.input = new FlixelBaseInputDevice() {
     };
-    Flixel.mouse = new FlixelMouseInputManager();
+    Flixel.mouse = new FlixelDefaultMouseInputManager();
     try {
       FlixelUiButton button = new FlixelUiButton("Go");
       button.setStyle(new FlixelUiButtonStyle());

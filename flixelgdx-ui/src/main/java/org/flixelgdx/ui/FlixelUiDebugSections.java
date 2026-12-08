@@ -24,15 +24,15 @@
 package org.flixelgdx.ui;
 
 import org.flixelgdx.Flixel;
-import org.flixelgdx.debug.feeds.FlixelDebugInspector;
-import org.flixelgdx.debug.inspector.FlixelSectionBuilder;
+import org.flixelgdx.debug.feeds.FlixelDebugProperties;
+import org.flixelgdx.debug.properties.FlixelSectionBuilder;
 import org.flixelgdx.ui.text.FlixelTextBox;
 import org.jetbrains.annotations.NotNull;
 
 /**
- * Teaches the debugger's inspector how to show every UI widget.
+ * Teaches the debugger's properties panel how to show every UI widget.
  *
- * <p>Think of the inspector as a doctor reading a chart: without a chart for a type, it can only say
+ * <p>Think of the properties panel as a doctor reading a chart: without a chart for a type, it can only say
  * that the object exists. This class writes the charts for the whole toolkit, so selecting a
  * checkbox shows whether it is checked, a slider shows its value, a text box shows its text, and
  * so on. Sections stack from the base class up, so a checkbox shows the common widget rows plus
@@ -40,7 +40,7 @@ import org.jetbrains.annotations.NotNull;
  *
  * <p>{@link FlixelUiDisplay} calls {@link #register()} the first time one is created while the game
  * runs in debug mode, so nothing has to be wired by hand and a release build pays nothing. It is
- * safe to call again; the sections are only added once per inspector.
+ * safe to call again; the sections are only added once per properties feed.
  *
  * <p>Editable rows go through the widget's normal setters, so a value changed from the debugger
  * behaves like one changed in game code. That means {@link FlixelUiCheckbox#setChecked(boolean)},
@@ -52,65 +52,65 @@ public final class FlixelUiDebugSections {
   private FlixelUiDebugSections() {}
 
   /**
-   * Adds the UI sections to the running game's inspector when debug mode is on.
+   * Adds the UI sections to the running game's properties feed when debug mode is on.
    *
    * <p>Does nothing when the debugger does not exist, when the game is not in debug mode, or when
    * the sections are already there.
    */
   public static void register() {
     if (Flixel.isDebugMode()) {
-      register(Flixel.debug.inspector);
+      register(Flixel.debug.properties);
     }
   }
 
   /**
-   * Adds the UI sections to an inspector, unless they are already there.
+   * Adds the UI sections to a properties feed, unless they are already there.
    *
-   * @param inspector The inspector to teach.
+   * @param properties The properties feed to teach.
    */
-  public static void register(@NotNull FlixelDebugInspector inspector) {
-    if (inspector.isRegistered(FlixelUiWidget.class)) {
+  public static void register(@NotNull FlixelDebugProperties properties) {
+    if (properties.isRegistered(FlixelUiWidget.class)) {
       return;
     }
-    inspector.register(FlixelUiDisplay.class, "UI display", b -> b
+    properties.register(FlixelUiDisplay.class, "UI display", b -> b
         .boolProp("Visible", FlixelUiDisplay::isVisible, FlixelUiDisplay::setVisible)
         .boolProp("Exists", FlixelUiDisplay::isExists, FlixelUiDisplay::setExists));
-    inspector.register(FlixelUiWidget.class, "UI widget", FlixelUiDebugSections::widget);
-    inspector.register(FlixelUiContainer.class, "UI container", b -> b
+    properties.register(FlixelUiWidget.class, "UI widget", FlixelUiDebugSections::widget);
+    properties.register(FlixelUiContainer.class, "UI container", b -> b
         .intProp("Children", FlixelUiContainer::getChildCount)
         .boolProp("Clip children", FlixelUiContainer::isClipChildren,
             FlixelUiContainer::setClipChildren));
-    inspector.register(FlixelUiStack.class, "UI stack", b -> b
+    properties.register(FlixelUiStack.class, "UI stack", b -> b
         .enumProp("Direction", FlixelUiStack::getDirection)
         .floatProp("Spacing", FlixelUiStack::getSpacing, FlixelUiStack::setSpacing));
-    inspector.register(FlixelUiModal.class, "UI modal", b -> b
+    properties.register(FlixelUiModal.class, "UI modal", b -> b
         .boolProp("Open", FlixelUiModal::isOpen));
-    inspector.register(FlixelUiLabel.class, "UI label", b -> b
+    properties.register(FlixelUiLabel.class, "UI label", b -> b
         .stringProp("Text", (w, out) -> out.concat(w.getText()),
             (w, text) -> w.setText(text.toString()))
         .floatProp("Wrap width", FlixelUiLabel::getWrapWidth, FlixelUiLabel::setWrapWidth));
-    inspector.register(FlixelUiButton.class, "UI button", b -> b
+    properties.register(FlixelUiButton.class, "UI button", b -> b
         .stringProp("Text", (w, out) -> out.concat(w.getText()),
             (w, text) -> w.setText(text.toString())));
-    inspector.register(FlixelUiAbstractToggle.class, "UI toggle", b -> b
+    properties.register(FlixelUiAbstractToggle.class, "UI toggle", b -> b
         .stringProp("Text", (w, out) -> out.concat(w.getText()),
             (w, text) -> w.setText(text.toString())));
-    inspector.register(FlixelUiCheckbox.class, "UI checkbox", b -> b
+    properties.register(FlixelUiCheckbox.class, "UI checkbox", b -> b
         .boolProp("Checked", FlixelUiCheckbox::isChecked, FlixelUiCheckbox::setChecked));
-    inspector.register(FlixelUiRadioButton.class, "UI radio button", b -> b
+    properties.register(FlixelUiRadioButton.class, "UI radio button", b -> b
         .boolProp("Selected", FlixelUiRadioButton::isSelected, (w, on) -> {
           if (on) {
             w.select();
           }
         }));
-    inspector.register(FlixelUiSlider.class, "UI slider", b -> b
+    properties.register(FlixelUiSlider.class, "UI slider", b -> b
         .floatProp("Value", FlixelUiSlider::getValue, FlixelUiSlider::setValue)
         .floatProp("Min", FlixelUiSlider::getMin, (w, v) -> w.setRange(v, w.getMax()))
         .floatProp("Max", FlixelUiSlider::getMax, (w, v) -> w.setRange(w.getMin(), v))
         .floatProp("Step", FlixelUiSlider::getStep, FlixelUiSlider::setStep)
         .boolProp("Vertical", FlixelUiSlider::isVertical, FlixelUiSlider::setVertical)
         .boolProp("Dragging", FlixelUiSlider::isDragging));
-    inspector.register(FlixelUiDropdown.class, "UI dropdown", b -> b
+    properties.register(FlixelUiDropdown.class, "UI dropdown", b -> b
         .intProp("Selected index", FlixelUiDropdown::getSelectedIndex,
             FlixelUiDropdown::select)
         .stringProp("Selected item", (w, out) -> {
@@ -121,7 +121,7 @@ public final class FlixelUiDebugSections {
         })
         .intProp("Item count", FlixelUiDropdown::getItemCount)
         .boolProp("Open", FlixelUiDropdown::isOpen));
-    inspector.register(FlixelTextBox.class, "UI text box", b -> b
+    properties.register(FlixelTextBox.class, "UI text box", b -> b
         .stringProp("Text", (w, out) -> out.concat(w.getText()),
             (w, text) -> w.setText(text.toString()))
         .stringProp("Placeholder", (w, out) -> {

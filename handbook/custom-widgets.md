@@ -199,13 +199,13 @@ The display and every widget implement the framework's `FlixelDebugNode`, so the
 in its scene tree, draws a box around each widget in the viewport, and can pick or click widgets there. A display
 lists its four layers, and each container lists its children in draw order.
 
-The inspector shows every widget's state and lets you edit it: visibility, enabled state, position, size, alpha, and
+The properties panel shows every widget's state and lets you edit it: visibility, enabled state, position, size, alpha, and
 tooltip, plus each widget's own rows, such as a checkbox's checked state, a slider's value and range, a dropdown's
 selection, and a text box's text and caret. Edits go through the normal setters, so `onChange` and `onSelect` fire
 exactly as they would for a player. These rows are registered automatically the first time a `FlixelUiDisplay` is
 created in debug mode, through `FlixelUiDebugSections.register()`, so release builds pay nothing.
 
-Your custom widgets get the common widget rows automatically. To add rows for their own fields, register an inspector
+Your custom widgets get the common widget rows automatically. To add rows for their own fields, register a properties
 section for your class with the framework's debugger API, the same way `FlixelUiDebugSections` does; the framework's
 handbook guide on extending the debugger explains how.
 
